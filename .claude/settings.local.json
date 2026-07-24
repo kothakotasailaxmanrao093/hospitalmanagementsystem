@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(brew --prefix openjdk)",
+      "Bash(JAVA_HOME=/opt/homebrew/opt/openjdk ./mvnw -q -o test-compile)",
+      "Skill(artifact-design)",
+      "Skill(artifact-design:*)",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"\\\\d doctors\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"SELECT email, COUNT\\(*\\) FROM doctors WHERE email IS NOT NULL GROUP BY email HAVING COUNT\\(*\\) > 1;\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"\\\\d departments\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"\\\\d patients\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"\\\\d insurances\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"SELECT id, name, email, phone FROM doctors ORDER BY id;\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"SELECT phone, COUNT\\(*\\) FROM patients WHERE phone IS NOT NULL GROUP BY phone HAVING COUNT\\(*\\) > 1;\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"SELECT phone, COUNT\\(*\\) FROM doctors WHERE phone IS NOT NULL GROUP BY phone HAVING COUNT\\(*\\) > 1;\")",
+      "Bash(JAVA_HOME=/opt/homebrew/opt/openjdk ./mvnw -q -o compile)",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"SELECT id, doctor_id FROM prescriptions WHERE doctor_id IN \\(3,4,5\\);\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"DELETE FROM doctors WHERE id IN \\(3,4,5\\);\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"UPDATE doctors SET phone = NULL WHERE id = 2;\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"SELECT id, name, phone FROM patients ORDER BY id;\")",
+      "Bash(JAVA_HOME=/opt/homebrew/opt/openjdk nohup ./mvnw -q -o spring-boot:run)",
+      "Bash(echo \"started pid $!\")",
+      "Bash(grep -i \"restart\\\\|LiveReload\\\\|DevTools\" /tmp/hms-run.log 2>&1 | tail -20 *)",
+      "Read(//private/tmp/**)",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"ALTER TABLE doctors ADD CONSTRAINT doctors_email_key UNIQUE \\(email\\);\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"ALTER TABLE doctors ADD CONSTRAINT doctors_phone_key UNIQUE \\(phone\\);\")",
+      "Bash(psql -h localhost -U kothakota.sailaxmanrao -d demodb -c \"ALTER TABLE patients ADD CONSTRAINT patients_phone_key UNIQUE \\(phone\\);\")",
+      "Bash(./scripts/api-flow-demo.sh)",
+      "Bash(echo \"EXIT CODE: $?\")",
+      "Bash(awk '/low-stock/,/STEP 7d/' /tmp/flow-demo-output.log)"
+    ]
+  }
+}
